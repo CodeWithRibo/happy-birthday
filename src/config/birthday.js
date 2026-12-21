@@ -109,7 +109,7 @@ export const birthdayConfig = {
     wishTitle: 'Make a 19th Birthday Wish',
     wishInstruction: 'Close your eyes, think of one dream for year 19, and tap to blow out the candle.',
     wishButtonLabel: 'Blow the Candle',
-    wishRevealedTitle: 'Wish Sealed in Rose-Gold ',
+    wishRevealedTitle: 'Wish Sealed in Love ',
     wishRevealedMessage:
       'May every wish you whispered today bloom effortlessly over the next 365 days. The best is only beginning! I love you so much bab!!!',
     continueLabel: 'Open our photo scrapbook',
