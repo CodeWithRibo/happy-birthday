@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-script: "Sacramento", cursive;
+
+  --color-blush-50: #fff0f5;
+  --color-blush-100: #ffe4ec;
+  --color-blush-200: #fadadd;
+  --color-rose-accent: #ff6b9e;
+  --color-rose-deep: #ec4899;
+  --color-rose-gold: #e2a396;
+  --color-rose-gold-light: #f5cfc4;
+  --color-plum-heading: #4a1c32;
+  --color-plum-body: #7a3e5b;
+
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    overflow-x: hidden;
+    font-family: var(--font-sans);
+    color: var(--color-plum-body);
+    background-color: #fff0f5;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-plum-heading);
+  }
+}
+
+/* Soft Romantic Blush Mesh Background */
+.bg-blush-canvas {
+  background: linear-gradient(145deg, #fff0f5 0%, #ffe4ec 48%, #fadadd 100%);
+}
+
+/* Frosted Glass Card Surface */
+.glass-card {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 20px 45px -15px rgba(236, 72, 153, 0.16),
+    0 4px 16px -4px rgba(226, 163, 150, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Rose-Gold Shimmer Gradient Text */
+.text-rose-gold-gradient {
+  background: linear-gradient(135deg, #ec4899 0%, #ff6b9e 45%, #d48c84 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Primary Tactile Rose Button */
+.btn-rose-primary {
+  background: linear-gradient(135deg, #ff6b9e 0%, #ec4899 60%, #e07a8f 100%);
+  color: #ffffff;
+  box-shadow:
+    0 10px 25px -6px rgba(236, 72, 153, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  transition:
+    transform 0.35s var(--ease-spring),
+    box-shadow 0.35s var(--ease-spring),
+    filter 0.35s var(--ease-spring);
+}
+
+.btn-rose-primary:hover {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow:
+    0 16px 32px -6px rgba(236, 72, 153, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+.btn-rose-primary:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Secondary Glass Button */
+.btn-rose-ghost {
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--color-plum-heading);
+  border: 1px solid rgba(244, 114, 182, 0.35);
+  transition:
+    transform 0.35s var(--ease-spring),
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.btn-rose-ghost:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(236, 72, 153, 0.55);
+}
+
+/* Ambient Mesh Blobs */
+@keyframes blob-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -5%, 0) scale(1.08);
+  }
+}
+
+@keyframes blob-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-5%, 4%, 0) scale(1.06);
+  }
+}
+
+.animate-blob-a {
+  animation: blob-drift-a 16s ease-in-out infinite;
+}
+
+.animate-blob-b {
+  animation: blob-drift-b 20s ease-in-out infinite;
+}
+
+/* Vinyl Spin for Audio Pill */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-vinyl {
+  animation: spin-slow 6s linear infinite;
+}
+
+/* Floating Ambient Particles */
+@keyframes float-up-particle {
+  0% {
+    transform: translate3d(0, 20px, 0) scale(0.85);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--particle-opacity, 0.55);
+  }
+  85% {
+    opacity: var(--particle-opacity, 0.55);
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 18px), -110vh, 0) scale(1.08);
+    opacity: 0;
+  }
+}
+
+.ambient-particle {
+  animation: float-up-particle var(--duration, 14s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Floating Balloons */
+@keyframes balloon-rise {
+  0% {
+    transform: translate3d(0, 18vh, 0) rotate(-3deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--balloon-opacity, 0.9);
+  }
+  50% {
+    transform: translate3d(var(--sway-x, 22px), -55vh, 0) rotate(3deg);
+  }
+  90% {
+    opacity: var(--balloon-opacity, 0.9);
+  }
+  100% {
+    transform: translate3d(calc(var(--sway-x, 22px) * -0.6), -125vh, 0) rotate(-2deg);
+    opacity: 0;
+  }
+}
+
+.animate-balloon-rise {
+  animation: balloon-rise var(--rise-duration, 13s) ease-in-out infinite;
+  animation-delay: var(--rise-delay, 0s);
+}
+
+/* Candle Flame Flicker & Smoke Rise */
+@keyframes flame-flicker {
+  0%,
+  100% {
+    transform: scale(1) rotate(-1.5deg);
+    opacity: 0.96;
+  }
+  50% {
+    transform: scale(1.07, 0.94) rotate(1.5deg);
+    opacity: 1;
+  }
+}
+
+.animate-flame {
+  transform-origin: center bottom;
+  animation: flame-flicker 1.3s ease-in-out infinite;
+}
+
+@keyframes smoke-wisp {
+  0% {
+    transform: translateY(0) scale(0.7);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-42px) translateX(8px) scale(1.6);
+    opacity: 0;
+  }
+}
+
+.animate-smoke {
+  animation: smoke-wisp 1.5s var(--ease-spring) forwards;
+}
+
+/* Scene Transition Helper */
+.scene-fade-enter-active,
+.scene-fade-leave-active {
+  transition:
+    opacity 0.55s var(--ease-spring),
+    transform 0.55s var(--ease-spring);
+}
+
+.scene-fade-enter-from {
+  opacity: 0;
+  transform: translateY(18px) scale(0.985);
+}
+
+.scene-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-14px) scale(0.985);
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-blob-a,
+  .animate-blob-b,
+  .animate-spin-vinyl,
+  .ambient-particle,
+  .animate-balloon-rise,
+  .animate-flame,
+  .animate-smoke {
+    animation: none !important;
+  }
+
+  .btn-rose-primary,
+  .btn-rose-ghost,
+  .scene-fade-enter-active,
+  .scene-fade-leave-active {
+    transition-duration: 0.01ms !important;
+  }
+}
